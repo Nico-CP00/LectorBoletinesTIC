@@ -26,6 +26,8 @@ class NewsSyncWorker(
     private val thermalGuard = ThermalGuard(appContext)
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        // Artificial delay for demo purposes only — simulates real download time
+        kotlinx.coroutines.delay(3000)
         // Dispatchers.IO switches execution to a thread pool optimized for
         // network and disk operations, freeing the main thread entirely.
         try {
